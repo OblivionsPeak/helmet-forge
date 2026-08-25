@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helmet Forge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <span class="mark"></span>
+    <div>
+      <h1>Helmet Forge</h1>
+      <p>iRacing helmet paint designer <span class="ver" id="ver">v0.1</span></p>
+    </div>
+  </div>
+
+  <div class="bar-actions">
+    <label class="field designOnly">
+      <span>Preset</span>
+      <select id="presetSel"></select>
+    </label>
+    <label class="field designOnly">
+      <span>iRacing customer ID</span>
+      <input id="custId" type="text" inputmode="numeric" placeholder="1016399" size="9">
+    </label>
+    <button id="btnOpen"   class="ghost" title="Open any helmet_<id>.tga from Documents\iRacing\paint">Open helmet…</button>
+    <button id="btnShot"   class="ghost" title="Save the current 3D view as a PNG">Save render</button>
+    <button id="btnWebm"   class="ghost">Turntable</button>
+    <button id="btnPng"    class="ghost designOnly">PNG</button>
+    <button id="btnTga"    class="primary designOnly">Export TGA</button>
+  </div>
+</header>
+
+<main>
+  <!-- LAYERS -->
+  <aside class="panel left">
+    <div class="designOnly">
+      <div class="panel-head">
+        <h2>Layers</h2>
+        <span class="count" id="layerCount">0</span>
+      </div>
+      <div id="layerList" class="layer-list"></div>
+      <div class="add-row" id="addRow"></div>
+    </div>
+    <div class="panel-head" style="margin-top:18px">
+      <h2>Finish</h2>
+    </div>
+    <div class="props" id="globalProps"></div>
+    <div class="showroomOnly note" id="loaded"></div>
+  </aside>
+
+  <!-- VIEWPORT -->
+  <section class="stage">
+    <canvas id="view3d"></canvas>
+    <div class="stage-ui">
+      <div class="views" id="modeSel">
+        <button data-mode="showroom" class="on">Showroom</button>
+        <button data-mode="design">Design</button>
+      </div>
+      <div class="views">
+        <button data-view="3d"   class="on">3D</button>
+        <button data-view="flat">Template</button>
+      </div>
+      <div class="angles">
+        <button data-angle="front">Front</button>
+        <button data-angle="three">3/4</button>
+        <button data-angle="side">Side</button>
+        <button data-angle="rear">Rear</button>
+        <button data-angle="top">Top</button>
+      </div>
+      <label class="spin"><input type="checkbox" id="spin"> Auto-spin</label>
+    </div>
+    <canvas id="viewFlat" class="flat hidden"></canvas>
+    <div class="hint" id="hint">Drag to orbit &middot; scroll to zoom</div>
+  </section>
+
+  <!-- PROPERTIES -->
+  <aside class="panel right">
+    <div class="designOnly">
+      <div class="panel-head">
+        <h2 id="propTitle">Properties</h2>
+      </div>
+      <div class="props" id="props">
+        <p class="muted">Select a layer to edit it.</p>
+      </div>
+    </div>
+    <div class="showroomOnly">
+      <div class="panel-head"><h2>Lighting</h2></div>
+      <div class="props" id="lightProps"></div>
+    </div>
+    <div class="install" id="install"></div>
+  </aside>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

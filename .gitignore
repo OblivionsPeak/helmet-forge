@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+*.tga
+assets/my-helmet.png
